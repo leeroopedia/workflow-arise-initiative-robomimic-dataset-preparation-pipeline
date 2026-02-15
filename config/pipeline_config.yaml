@@ -1,0 +1,66 @@
+# Pipeline Configuration for Robomimic Dataset Preparation
+# ========================================================
+
+# Step 1: Dataset Download
+download:
+  # Tasks to download (options: lift, can, square, transport, tool_hang, lift_real, can_real, tool_hang_real)
+  # Use "all" for all tasks, "sim" for simulation only, "real" for real-world only
+  tasks:
+    - lift
+  # Dataset types (options: ph, mh, mg, paired)
+  dataset_types:
+    - ph
+  # HDF5 format types (options: raw, low_dim, image, low_dim_sparse, low_dim_dense, image_sparse, image_dense)
+  hdf5_types:
+    - low_dim
+  # Download directory (null = default datasets/ directory)
+  download_dir: null
+
+# Step 2: Observation Extraction
+extraction:
+  # Path to input HDF5 dataset (set after download)
+  dataset: null
+  # Output filename (null = auto-generated based on obs type)
+  output_name: null
+  # Number of demos to process (null = all)
+  n: null
+  # Use shaped (dense) rewards
+  shaped: false
+  # Camera names for image observations (empty = low-dim only)
+  camera_names: []
+  # Image dimensions
+  camera_height: 84
+  camera_width: 84
+  # Include depth observations
+  depth: false
+  # Done signal mode: 0=success_state, 1=trajectory_end, 2=both
+  done_mode: 2
+  # Copy rewards/dones from source instead of re-inferring
+  copy_rewards: false
+  copy_dones: false
+  # Exclude next_obs from output (saves space for imitation learning)
+  exclude_next_obs: false
+  # Compress observations with gzip
+  compress: false
+
+# Step 3: Train/Validation Split
+splitting:
+  # Path to HDF5 dataset (set after extraction)
+  dataset: null
+  # Validation ratio (fraction of demos for validation)
+  val_ratio: 0.1
+  # Optional filter key to split a subset
+  filter_key: null
+
+# Step 4: Dataset Size Filtering
+filtering:
+  # Path to HDF5 dataset (set after splitting)
+  dataset: null
+  # Number of demos to select (list for multiple subsets)
+  num_demos:
+    - 50
+    - 100
+  # Optional input filter key
+  input_filter_key: null
+  # Optional custom output filter key name
+  output_filter_key: null
